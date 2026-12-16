@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Terjemah - BISINDO AI{% endblock %}
+
+{% block content %}
+<section class="page">
+  <div class="container">
+    <header class="page-head">
+      <h1>Terjemah</h1>
+      <p class="lead">Arahkan tanganmu ke kamera. Video diproses di browser dan tidak dikirim ke server.</p>
+    </header>
+
+    <ul class="status-bar" aria-label="Status sistem">
+      <li id="status-camera" data-state="off"><span>Kamera</span><strong>Tidak aktif</strong></li>
+      <li id="status-hand" data-state="off"><span>Tangan</span><strong>Belum diperiksa</strong></li>
+      <li id="status-model" data-state="warn"><span>Model AI</span><strong>Belum dimuat</strong></li>
+      <li id="status-process" data-state="off"><span>Pemrosesan model</span><strong>Tidak berjalan</strong></li>
+    </ul>
+
+    <div class="translate-grid">
+      <div>
+        <div class="video-box">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <p id="video-placeholder">Kamera belum aktif</p>
+        </div>
+        <p id="message" class="message" role="status">Tekan "Mulai Kamera", lalu izinkan akses kamera.</p>
+        <div class="controls">
+          <button id="btn-start" class="btn btn-primary" type="button">Mulai Kamera</button>
+          <button id="btn-stop" class="btn btn-outline" type="button" disabled>Berhenti</button>
+          <button id="btn-restart" class="btn btn-outline" type="button" disabled>Ulangi Kamera</button>
+        </div>
+        <p class="meta">Tangan terlihat: <strong id="hand-count">0</strong> &middot; Kecepatan deteksi: <strong id="fps">-</strong> FPS</p>
+      </div>
+
+      <aside class="result-column">
+        <div class="card result-card">
+          <h2>Hasil prediksi</h2>
+          <p id="pred-letter" class="letter" aria-live="polite">-</p>
+          <p>Confidence: <strong id="pred-confidence">-</strong></p>
+          <p id="model-notice" class="notice">Model AI dimuat saat kamera dinyalakan.</p>
+        </div>
+        <div class="card">
+          <h2>Riwayat huruf</h2>
+          <p id="history-text" class="letter-history">Belum ada huruf yang dikenali.</p>
+          <div class="controls">
+            <button id="btn-space" class="btn btn-outline" type="button">Spasi</button>
+            <button id="btn-backspace" class="btn btn-outline" type="button">Hapus 1</button>
+            <button id="btn-clear" class="btn btn-outline" type="button">Hapus semua</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/translate.js') }}"></script>
+{% endblock %}

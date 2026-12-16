@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}BISINDO AI - Belajar Alfabet BISINDO lewat Webcam{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Computer vision untuk komunikasi inklusif</span>
+      <h1>Kenali alfabet <span class="gradient-text">BISINDO</span> lewat kameramu</h1>
+      <p class="lead">BISINDO AI dirancang untuk membaca gerakan tangan dari webcam dan menampilkan hurufnya, sebagai teman belajar dan komunikasi dasar.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ url_for('translate') }}">Mulai Menerjemahkan</a>
+        <a class="btn btn-outline" href="{{ url_for('learn') }}">Pelajari BISINDO</a>
+      </div>
+      <p class="status-note"><span class="dot"></span>Tahap pengembangan: model masih percobaan dan belum mengenali J dan R.</p>
+    </div>
+
+    <figure class="hero-card">
+      <svg viewBox="0 0 320 330" role="img" aria-label="Diagram 21 titik landmark pada satu tangan">
+        <g class="bones"><line x1="160" y1="300" x2="115" y2="275"/><line x1="115" y1="275" x2="85" y2="240"/><line x1="85" y1="240" x2="62" y2="210"/><line x1="62" y1="210" x2="40" y2="188"/><line x1="160" y1="300" x2="120" y2="190"/><line x1="120" y1="190" x2="108" y2="140"/><line x1="108" y1="140" x2="101" y2="105"/><line x1="101" y1="105" x2="96" y2="74"/><line x1="120" y1="190" x2="158" y2="182"/><line x1="158" y1="182" x2="157" y2="126"/><line x1="157" y1="126" x2="156" y2="86"/><line x1="156" y1="86" x2="155" y2="50"/><line x1="158" y1="182" x2="194" y2="190"/><line x1="194" y1="190" x2="204" y2="140"/><line x1="204" y1="140" x2="211" y2="104"/><line x1="211" y1="104" x2="216" y2="72"/><line x1="194" y1="190" x2="226" y2="208"/><line x1="226" y1="208" x2="247" y2="172"/><line x1="247" y1="172" x2="261" y2="146"/><line x1="261" y1="146" x2="273" y2="122"/><line x1="160" y1="300" x2="226" y2="208"/></g>
+        <g class="joints"><circle cx="160" cy="300" r="6"/><circle cx="115" cy="275" r="6"/><circle cx="85" cy="240" r="6"/><circle cx="62" cy="210" r="6"/><circle cx="40" cy="188" r="6"/><circle cx="120" cy="190" r="6"/><circle cx="108" cy="140" r="6"/><circle cx="101" cy="105" r="6"/><circle cx="96" cy="74" r="6"/><circle cx="158" cy="182" r="6"/><circle cx="157" cy="126" r="6"/><circle cx="156" cy="86" r="6"/><circle cx="155" cy="50" r="6"/><circle cx="194" cy="190" r="6"/><circle cx="204" cy="140" r="6"/><circle cx="211" cy="104" r="6"/><circle cx="216" cy="72" r="6"/><circle cx="226" cy="208" r="6"/><circle cx="247" cy="172" r="6"/><circle cx="261" cy="146" r="6"/><circle cx="273" cy="122" r="6"/></g>
+      </svg>
+      <figcaption>Ilustrasi 21 titik landmark tangan. Bukan huruf BISINDO dan bukan hasil prediksi.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cara-kerja">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Cara kerja</span>
+      <h2 id="cara-kerja">Dari kamera menjadi huruf</h2>
+    </div>
+    <ol class="grid grid-4">
+      <li class="card">
+        <span class="step-num">1</span>
+        <h3>Aktifkan kamera</h3>
+        <p>Browser meminta izin, lalu gambar dari webcam diproses di perangkatmu.</p>
+      </li>
+      <li class="card">
+        <span class="step-num">2</span>
+        <h3>Deteksi tangan</h3>
+        <p>MediaPipe mencari sampai dua tangan, masing-masing 21 titik.</p>
+      </li>
+      <li class="card">
+        <span class="step-num">3</span>
+        <h3>Olah landmark</h3>
+        <p>Koordinat dinormalkan menjadi 126 nilai agar tidak bergantung pada posisi dan jarak.</p>
+      </li>
+      <li class="card">
+        <span class="step-num">4</span>
+        <h3>Kenali huruf</h3>
+        <p>Model statis untuk huruf diam, model urutan untuk huruf bergerak seperti J dan R.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="keunggulan">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Keunggulan</span>
+      <h2 id="keunggulan">Dirancang untuk pengguna umum</h2>
+    </div>
+    <div class="grid grid-4">
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Video tetap di perangkat</h3>
+        <p>Pemrosesan dirancang berjalan di browser. Video webcam tidak dikirim ke server.</p>
+      </article>
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/></svg>
+        <h3>Satu dan dua tangan</h3>
+        <p>Alur fitur disiapkan untuk huruf BISINDO yang memakai satu maupun dua tangan.</p>
+      </article>
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-8 6-8 9-4s6 4 9-6"/><circle cx="3" cy="17" r="1.500"/><circle cx="21" cy="7" r="1.500"/></svg>
+        <h3>Huruf diam dan bergerak</h3>
+        <p>Huruf bergerak punya jalur model sendiri, bukan dipaksa dari satu gambar.</p>
+      </article>
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h14v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 1h14v-3"/></svg>
+        <h3>Belajar sambil mencoba</h3>
+        <p>Mode Terjemah, Susun Kata, dan Belajar dalam satu aplikasi web.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <h2>Mulai dari mengenal hurufnya</h2>
+      <p>Cukup laptop dengan webcam, browser modern, dan pencahayaan yang cukup.</p>
+      <a class="btn btn-light" href="{{ url_for('learn') }}">Buka halaman Belajar</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

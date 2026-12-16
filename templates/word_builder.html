@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Susun Kata - BISINDO AI{% endblock %}
+
+{% block content %}
+<section class="page">
+  <div class="container">
+    <header class="page-head">
+      <h1>Susun Kata</h1>
+      <p class="lead">Eja kata dengan alfabet BISINDO di depan kamera. Tahan huruf sekitar 1 detik supaya masuk, kepalkan tangan untuk spasi.</p>
+    </header>
+
+    <ul class="status-bar" aria-label="Status sistem">
+      <li id="status-camera" data-state="off"><span>Kamera</span><strong>Tidak aktif</strong></li>
+      <li id="status-hand" data-state="off"><span>Tangan</span><strong>Belum diperiksa</strong></li>
+      <li id="status-model" data-state="warn"><span>Model AI</span><strong>Belum dimuat</strong></li>
+      <li id="status-process" data-state="off"><span>Pemrosesan model</span><strong>Tidak berjalan</strong></li>
+    </ul>
+
+    <div class="builder-grid">
+      <div class="builder-camera">
+        <div class="video-box">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <p id="video-placeholder">Kamera belum aktif</p>
+        </div>
+        <div class="controls">
+          <button id="btn-start" class="btn btn-primary" type="button">Mulai Kamera</button>
+          <button id="btn-stop" class="btn btn-outline" type="button" disabled>Berhenti</button>
+          <button id="btn-restart" class="btn btn-outline" type="button" disabled>Ulangi Kamera</button>
+        </div>
+        <p id="camera-message" class="message" role="status">Tekan "Mulai Kamera", lalu izinkan akses kamera.</p>
+        <p class="meta">Tangan terlihat: <strong id="hand-count">0</strong> &middot; Kecepatan deteksi: <strong id="fps">-</strong> FPS</p>
+      </div>
+
+      <div class="card builder-word">
+        <h2>Kata yang sedang disusun</h2>
+        <output id="word" class="word-output empty" aria-live="polite">Belum ada huruf</output>
+        <p class="reading">Terbaca: <strong id="pred-letter">-</strong> <span id="pred-confidence">-</span></p>
+        <p id="model-notice" class="notice">Model AI dimuat saat kamera dinyalakan.</p>
+        <div class="word-actions">
+          <button id="btn-space" class="btn btn-outline" type="button">Spasi</button>
+          <button id="btn-delete" class="btn btn-outline" type="button">Hapus Huruf</button>
+          <button id="btn-clear" class="btn btn-outline" type="button">Hapus Semua</button>
+          <button id="btn-save" class="btn btn-primary" type="button">Simpan Kata</button>
+        </div>
+        <p id="message" class="message" role="status"></p>
+        <details class="manual-input">
+          <summary>Ketik huruf manual (cadangan)</summary>
+          <form id="add-form" class="test-input">
+            <div>
+              <label for="letter">Huruf</label>
+              <input id="letter" maxlength="1" autocomplete="off" autocapitalize="characters">
+            </div>
+            <button class="btn btn-outline" type="submit">Tambah Huruf</button>
+          </form>
+        </details>
+      </div>
+    </div>
+
+    <div class="card builder-history">
+      <div class="history-head">
+        <h2>Riwayat kata</h2>
+        <button id="btn-clear-history" class="link-button" type="button" hidden>Hapus semua riwayat</button>
+      </div>
+      <p id="history-empty">Belum ada kata yang disimpan.</p>
+      <ul id="history" class="history"></ul>
+      <p><small>Riwayat hanya tersimpan di browser ini.</small></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/word_builder.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/translate.js') }}"></script>
+{% endblock %}

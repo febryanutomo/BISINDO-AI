@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Tentang - BISINDO AI{% endblock %}
+
+{% block content %}
+<section class="page">
+  <div class="container about">
+    <header class="page-head">
+      <h1>Tentang BISINDO AI</h1>
+      <p class="lead">Aplikasi web untuk mengenali dan mempelajari alfabet Bahasa Isyarat Indonesia (BISINDO) lewat webcam. Ini pengenal alfabet, bukan penerjemah bahasa isyarat penuh.</p>
+    </header>
+
+    <div class="about-grid">
+      <article class="card">
+        <h2>Latar belakang</h2>
+        <p>Percakapan antara teman Tuli dan masyarakat umum sering terhambat karena hanya sedikit orang yang memahami BISINDO. Banyak penelitian pengenalan alfabet berfokus pada evaluasi model. Proyek ini ingin menjadikannya produk yang bisa dicoba langsung.</p>
+      </article>
+      <article class="card">
+        <h2>Tujuan</h2>
+        <ul>
+          <li>Mengolah landmark satu dan dua tangan dari dataset BISINDO terbuka.</li>
+          <li>Melatih model huruf statis dan huruf bergerak.</li>
+          <li>Menyediakan mode Terjemah, Susun Kata, dan Belajar.</li>
+          <li>Menguji model pada pengguna yang tidak ikut data latih.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Cara kerja AI</h2>
+        <ol>
+          <li>MediaPipe mencari 21 titik pada tiap tangan.</li>
+          <li>Koordinatnya dinormalkan menjadi 126 nilai.</li>
+          <li>Model MLP mengenali huruf diam, model GRU mengenali huruf bergerak.</li>
+          <li>Hasil distabilkan dari beberapa frame sebelum ditampilkan.</li>
+        </ol>
+        <p><small>Langkah 1 sudah berjalan. Langkah 2 sampai 4 masih dikembangkan.</small></p>
+      </article>
+      <article class="card">
+        <h2>Teknologi</h2>
+        <ul>
+          <li>HTML, CSS, JavaScript, dan Flask</li>
+          <li>MediaPipe Hand Landmarker</li>
+          <li>Python, TensorFlow/Keras, NumPy, Scikit-learn</li>
+          <li>TensorFlow.js untuk menjalankan model di browser</li>
+          <li>Google Colab dan Google Drive</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Manfaat</h2>
+        <ul>
+          <li>Alat bantu belajar dan mengeja bagi pembelajar, keluarga, dan teman Tuli.</li>
+          <li>Media ajar yang dibuka lewat browser.</li>
+          <li>Mendukung SDG 4 (pendidikan berkualitas) dan SDG 10 (berkurangnya kesenjangan).</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Sasaran pengujian</h2>
+        <ul>
+          <li>Akurasi lintas orang minimal 85%.</li>
+          <li>Minimal 15 frame per detik pada laptop tanpa GPU.</li>
+          <li>Skor System Usability Scale (SUS) minimal 68.</li>
+        </ul>
+        <p><small>Ini target, bukan hasil. Pengujian belum dilakukan.</small></p>
+      </article>
+    </div>
+
+    <h2 class="team-title">Tim pengembang</h2>
+    <ul class="grid grid-4">
+      <li class="card"><h3>Ananda Weilung Kustiono</h3><p>Ketua. Pembelajaran mesin dan visi komputer.</p></li>
+      <li class="card"><h3>Alexander Febryan Utomo</h3><p>Pengembangan web dan antarmuka pengguna.</p></li>
+      <li class="card"><h3>Pramana Davin Afiatansyah</h3><p>Data, pengujian, dan media sosial.</p></li>
+      <li class="card"><h3>Fairuz Iqbal Maulana, S.T., M.Eng., M.T.</h3><p>Dosen pendamping.</p></li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

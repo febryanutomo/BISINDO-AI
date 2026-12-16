@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Rekam Isyarat - BISINDO AI{% endblock %}
+
+{% block content %}
+<section class="page">
+  <div class="container">
+    <header class="page-head">
+      <h1>Rekam Isyarat</h1>
+      <p class="lead">Kumpulkan data isyarat sendiri untuk huruf A–Z atau label lain (misalnya angka). Setiap rekaman berdurasi 2 detik.</p>
+    </header>
+
+    <ul class="status-bar" aria-label="Status sistem">
+      <li id="status-camera" data-state="off"><span>Kamera</span><strong>Tidak aktif</strong></li>
+      <li id="status-hand" data-state="off"><span>Tangan</span><strong>Belum diperiksa</strong></li>
+      <li id="status-rec" data-state="off"><span>Rekaman</span><strong>Siap</strong></li>
+      <li id="status-save" data-state="off"><span>Penyimpanan</span><strong>-</strong></li>
+    </ul>
+
+    <div class="builder-grid">
+      <div class="builder-camera">
+        <div class="video-box">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <p id="video-placeholder">Kamera belum aktif</p>
+          <div id="countdown" class="countdown" hidden></div>
+        </div>
+        <div class="controls">
+          <button id="btn-start" class="btn btn-primary" type="button">Mulai Kamera</button>
+          <button id="btn-stop" class="btn btn-outline" type="button" disabled>Berhenti</button>
+        </div>
+        <p id="camera-message" class="message" role="status">Tekan "Mulai Kamera", lalu izinkan akses kamera.</p>
+      </div>
+
+      <div class="card builder-word">
+        <h2>Pengaturan rekaman</h2>
+        <label class="field">
+          <span>Nama peraga (untuk uji lintas orang)</span>
+          <input id="person" maxlength="30" placeholder="misal: zhangwei" autocomplete="off">
+        </label>
+
+        <fieldset class="label-pick">
+          <legend>Isyarat yang direkam</legend>
+          {% for label in labels %}
+          <label class="{{ 'wide' if label == 'LAIN' else '' }}">
+            <input type="radio" name="label" value="{{ label }}" {% if loop.first %}checked{% endif %}>
+            <span>{{ 'Lainnya' if label == 'LAIN' else label }}</span>
+            <small id="count-{{ label }}">0</small>
+          </label>
+          {% endfor %}
+        </fieldset>
+        <label class="field">
+          <span>Atau label sendiri (misal: 1, 2, HALO) — kosongkan kalau pakai pilihan di atas</span>
+          <input id="custom-label" maxlength="12" placeholder="opsional" autocomplete="off">
+        </label>
+        <p class="hint">"Lainnya" = gerakan tangan biasa atau pose yang bukan isyarat, supaya model tahu mana yang harus diabaikan.</p>
+
+        <div class="word-actions">
+          <button id="btn-record" class="btn btn-primary" type="button" disabled>Rekam 1 contoh</button>
+          <button id="btn-auto" class="btn btn-outline" type="button" disabled>Rekam terus</button>
+          <button id="btn-undo" class="btn btn-outline" type="button">Hapus rekaman terakhir</button>
+        </div>
+        <p id="message" class="message" role="status"></p>
+        <p id="custom-stats" class="hint"></p>
+        <p class="hint">Target: minimal 30 contoh per isyarat. Variasikan jarak, posisi, kecepatan, dan tangan kiri/kanan. Makin banyak orang, makin bagus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/record.js') }}"></script>
+{% endblock %}

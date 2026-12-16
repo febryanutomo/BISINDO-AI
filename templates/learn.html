@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Belajar - BISINDO AI{% endblock %}
+
+{% block content %}
+<section class="page">
+  <div class="container">
+    <header class="page-head">
+      <h1>Belajar Alfabet BISINDO</h1>
+      <p class="lead">Pilih huruf untuk melihat referensi gerakannya.</p>
+    </header>
+
+    <div class="translate-grid">
+      <article class="card" aria-live="polite">
+        <h2 id="letter-name"></h2>
+        <span id="letter-type" class="tag"></span>
+        <figure class="learn-figure">
+          <img id="letter-image" alt="" hidden>
+          <p id="image-missing" class="image-missing"></p>
+          <figcaption id="image-source"></figcaption>
+        </figure>
+        <p id="letter-description"></p>
+        <div class="learn-nav">
+          <button id="btn-prev" class="btn btn-outline" type="button">&larr; Sebelumnya</button>
+          <button id="btn-next" class="btn btn-primary" type="button">Berikutnya &rarr;</button>
+        </div>
+      </article>
+
+      <aside class="card">
+        <label for="search">Cari huruf</label>
+        <input id="search" class="search" type="search" maxlength="1" autocomplete="off" placeholder="Ketik A - Z">
+        <div id="letters" class="letter-grid"></div>
+        <p id="no-result" hidden>Huruf tidak ditemukan.</p>
+        <p class="notice">Latihan benar/salah akan aktif setelah model AI dipasang.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script id="letter-data" type="application/json">{{ letters|tojson }}</script>
+<script src="{{ url_for('static', filename='js/learn.js') }}"></script>
+{% endblock %}
